@@ -5,7 +5,7 @@ pre-commit:
   commands:
     biome:
       glob: "*.{js,json,css,html}"
-      run: biome check --write --no-errors-on-unmatched {staged_files}
+      run: just format-staged {staged_files}
       stage_fixed: true
 
 commit-msg:

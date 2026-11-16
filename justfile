@@ -1,7 +1,8 @@
-# Verify the extension: lint, tests and manifest validation.
+# Verify the extension: lint and tests.
 default: check
 
-check: lint test validate
+# Lint and tests (manifest validation is separate: it downloads web-ext).
+check: lint test
 
 # Biome lint over the extension sources.
 lint:
@@ -15,13 +16,17 @@ format:
 test:
     node --test test/*.test.js
 
-# web-ext manifest and API lint.
+# web-ext manifest and API lint (downloads web-ext on a cold cache).
 validate:
     npx --yes web-ext@10.6.0 lint --source-dir src --output text
 
 # Firefox zip into dist/.
 package:
     ./scripts/package.sh
+
+# Biome over a file list, as the pre-commit hook passes it.
+format-staged *files:
+    biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {{files}}
 
 # Bump the version from conventional commits and tag it.
 release:

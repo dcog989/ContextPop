@@ -38,5 +38,8 @@ jobs:
       - name: Check
         run: just check
 
+      - name: Manifest lint
+        run: just validate
+
       - name: Package
         run: just package
