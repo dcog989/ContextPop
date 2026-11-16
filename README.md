@@ -50,7 +50,7 @@ just check                     # biome, unit tests, web-ext lint
 just lint                      # biome only
 just format                    # apply biome fixes
 just test                      # unit tests for shared/pure logic
-cog bump --auto                # version + changelog; syncs the manifest version
+just release                   # version + changelog; syncs the manifest version
 ```
 
 CI (`.github/workflows/ci.yml`) runs `just check` and `just package` on push and pull requests. Pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension and publishes a GitHub Release with the matching `CHANGELOG.md` section.
