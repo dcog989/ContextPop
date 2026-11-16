@@ -46,18 +46,19 @@ No install and no build. Dev tooling is the system `biome`, `lefthook`, and `cog
 ```sh
 lefthook install               # enable git hooks once per clone
 
-biome check                    # lint, format, and type-aware checks
-biome check --write            # lint, format, apply fixes
-node --test test/*.test.js     # unit tests for shared/pure logic
+just check                     # biome, unit tests, web-ext lint
+just lint                      # biome only
+just format                    # apply biome fixes
+just test                      # unit tests for shared/pure logic
 cog bump --auto                # version + changelog; syncs the manifest version
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same checks on push and pull requests, plus `web-ext lint` and `scripts/package.sh` (packaging). Pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension and publishes a GitHub Release with the matching `CHANGELOG.md` section.
+CI (`.github/workflows/ci.yml`) runs `just check` and `just package` on push and pull requests. Pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension and publishes a GitHub Release with the matching `CHANGELOG.md` section.
 
 ### Package
 
 ```sh
-./scripts/package.sh           # build a zip archive for the store
+just package                   # build a zip archive for the store
 ```
 
 Outputs `dist/contextpop-firefox.zip`. The script uses `zip` when available and falls back to Python's `zipfile`.

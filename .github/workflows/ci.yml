@@ -29,14 +29,14 @@ jobs:
         with:
           version: 2.6.7
 
-      - name: Lint and format
-        run: biome ci .
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
 
-      - name: Unit tests
-        run: node --test test/*.test.js
+      # The justfile owns the command set; running it here keeps CI and `just check`
+      # from drifting.
+      - name: Check
+        run: just check
 
-      - name: Lint WebExtension
-        run: npx --yes web-ext@10.6.0 lint --source-dir src --output text
-
-      - name: Validate manifests and package
-        run: ./scripts/package.sh
+      - name: Package
+        run: just package
