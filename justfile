@@ -22,3 +22,7 @@ validate:
 # Firefox zip into dist/.
 package:
     ./scripts/package.sh
+
+# Bump the version from conventional commits and tag it.
+release:
+    cog bump --auto
