@@ -3,6 +3,31 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.10.2 - 2026-11-30
+#### Bug Fixes
+- (**actions**) fall back to the default when a template is cleared - (86282dc) - dcog989
+- (**build**) move web-ext lint out of check and call just from hooks - (c72f478) - dcog989
+- (**icons**) retry throttled fetches and drop stale requests - (988879a) - dcog989
+- (**opener**) cut long selections without splitting surrogate pairs - (0768e2c) - dcog989
+- (**options**) persist a deleted engine before its row animates - (d57074f) - dcog989
+- (**url**) accept .md and .sh hosts - (6bc15dd) - dcog989
+#### Continuous Integration
+- align workflows, hooks and justfile with the scaffold convention - (70445c8) - dcog989
+#### Miscellaneous Chores
+- (**build**) call just from the git hooks - (708c97f) - dcog989
+- (**build**) call just from the git hooks - (15a410d) - dcog989
+- (**build**) close the remaining raw-command gaps - (11cebca) - dcog989
+- (**build**) wrap the remaining dev scripts in just - (24487a8) - dcog989
+- (**build**) add a justfile for the dev and CI commands - (a60c3e3) - dcog989
+- (**manifest**) require Firefox 143 - (6d284c8) - dcog989
+- (**release**) use the built-in changelog template - (dfa3680) - dcog989
+- use latest biome schema URL, refine docs - (6201776) - dcog989
+- sync with scaffold - (12cc2af) - dcog989
+#### Style
+- format the icon and options changes - (aab07f0) - dcog989
+
+- - -
+
 ## v0.10.1 - 2026-11-15
 
 #### Bug Fixes
