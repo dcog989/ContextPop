@@ -7,6 +7,9 @@ var MAX_MARKUP_BYTES = 512 * 1024;
 var ICON_FETCH_TIMEOUT_MS = 4000;
 var BASE64_CHUNK_SIZE = 0x8000;
 var ICON_TARGET_SIZE_PX = 64;
+// Statuses that mean "try later", not "no icon here": throttling and timeouts. Caching a
+// null for these would leave the engine on its letter tile until a manual refresh.
+var TRANSIENT_STATUSES = new Set([408, 429]);
 
 /**
  * @param {ArrayBuffer} buffer
@@ -139,8 +142,8 @@ async function fetchImage(url) {
         return { dataUrl: null, definitive: true };
       }
       // Any non-image 2xx (e.g. an SPA catch-all serving HTML for /favicon.ico) is a
-      // definitive "no icon here"; only 5xx/transient failures should be retried later.
-      return { dataUrl: null, definitive: response.status < 500 };
+      // definitive "no icon here"; only 5xx and throttling should be retried later.
+      return { dataUrl: null, definitive: response.status < 500 && !TRANSIENT_STATUSES.has(response.status) };
     });
   } catch {
     return { dataUrl: null, definitive: false };
@@ -155,7 +158,9 @@ async function fetchMarkup(url) {
   try {
     return await fetchWithTimeout(url, async (response) => {
       if (!response.ok) {
-        return { markup: null, baseUrl: url, definitive: response.status >= 400 && response.status < 500 };
+        // A throttled or timed-out host has not answered "no icon"; retry it later.
+        const retryable = TRANSIENT_STATUSES.has(response.status);
+        return { markup: null, baseUrl: url, definitive: response.status >= 400 && response.status < 500 && !retryable };
       }
       const reader = response.body?.getReader();
       if (!reader) {

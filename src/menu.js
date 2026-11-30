@@ -81,21 +81,25 @@
       const onIcons = menuState.callbacks?.onIcons;
       if (!onIcons) return Promise.resolve({});
       const generation = iconGeneration;
-      iconRequest = onIcons()
+      const pending = onIcons()
         .then((icons) => {
           if (generation === iconGeneration) cachedIcons = icons;
           return icons;
         })
         .catch(() => ({}))
         .finally(() => {
-          iconRequest = null;
+          if (iconRequest === pending) iconRequest = null;
         });
+      iconRequest = pending;
     }
     return iconRequest;
   }
 
   function invalidateIcons() {
     cachedIcons = null;
+    // Drop the request too: an open that starts after an invalidation must not adopt a
+    // fetch that began before it.
+    iconRequest = null;
     iconGeneration += 1;
   }
 
