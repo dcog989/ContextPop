@@ -44,6 +44,9 @@ test('looksLikeUrl does not treat file names with ambiguous TLDs as URLs', () =>
   assert.equal(looksLikeUrl('readme.md'), false);
   assert.equal(looksLikeUrl('www.donkeys.ai'), true);
   assert.equal(looksLikeUrl('donkeys.ai/path'), true);
+  // Disambiguated .md and .sh hosts are real domains, not just file names.
+  assert.equal(looksLikeUrl('example.md/about'), true);
+  assert.equal(looksLikeUrl('example.sh/path'), true);
 });
 
 test('normalizeHttpUrl defaults scheme-less URLs to https and passes through http(s)', () => {

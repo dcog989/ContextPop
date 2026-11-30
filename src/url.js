@@ -99,6 +99,7 @@ var KNOWN_TLDS = new Set([
   'sk',
   'hu',
   'ro',
+  'md',
   'bg',
   'gr',
   'hr',
@@ -115,6 +116,7 @@ var KNOWN_TLDS = new Set([
   'ae',
   'sa',
   'za',
+  'sh',
   'ng',
   'ke',
   'eg',
@@ -153,9 +155,9 @@ var KNOWN_TLDS = new Set([
 var BARE_URL_PATTERN = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d{1,5})?(?:[/?#]\S*)?$/i;
 
 // TLDs that double as common file extensions or words ("main.py", "lib.rs",
-// "script.pl", "index.js", "readme.md"). For these, require an explicit scheme, a "www."
+// "script.pl", "run.sh", "readme.md"). For these, require an explicit scheme, a "www."
 // prefix, or a path/query/fragment so bare file names are not mistaken for URLs.
-var AMBIGUOUS_TLDS = new Set(['py', 'rs', 'pl', 'cc', 'ai', 'is', 'in', 'md', 'sh', 'js', 'ts']);
+var AMBIGUOUS_TLDS = new Set(['py', 'rs', 'pl', 'cc', 'ai', 'is', 'in', 'md', 'sh']);
 
 /**
  * @param {string} value
