@@ -59,7 +59,9 @@ function createRow(engine) {
   /** @type {HTMLElement} */ (fragment.querySelector('.move-down')).addEventListener('click', () =>
     moveEngine(engine.id, 1),
   );
-  /** @type {HTMLElement} */ (fragment.querySelector('.delete')).addEventListener('click', () => deleteEngine(engine.id));
+  /** @type {HTMLElement} */ (fragment.querySelector('.delete')).addEventListener('click', () =>
+    deleteEngine(engine.id),
+  );
 
   return { fragment, setIcon: icon.setSource };
 }

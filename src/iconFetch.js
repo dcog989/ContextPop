@@ -160,7 +160,11 @@ async function fetchMarkup(url) {
       if (!response.ok) {
         // A throttled or timed-out host has not answered "no icon"; retry it later.
         const retryable = TRANSIENT_STATUSES.has(response.status);
-        return { markup: null, baseUrl: url, definitive: response.status >= 400 && response.status < 500 && !retryable };
+        return {
+          markup: null,
+          baseUrl: url,
+          definitive: response.status >= 400 && response.status < 500 && !retryable,
+        };
       }
       const reader = response.body?.getReader();
       if (!reader) {
