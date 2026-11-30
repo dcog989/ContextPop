@@ -95,6 +95,13 @@ test('normalizeSettings drops the retired Wiktionary template but keeps custom o
   assert.equal(custom.builtinActions.define.template, 'https://example.org/?w={searchTerms}');
 });
 
+test('normalizeSettings replaces an empty stored template with the default', () => {
+  const { normalizeSettings } = loadScripts(FILES, { browser: {} });
+  const defaults = normalizeSettings({});
+  const cleared = normalizeSettings({ builtinActions: { define: { enabled: true, template: '' } } });
+  assert.equal(cleared.builtinActions.define.template, defaults.builtinActions.define.template);
+});
+
 test('loadEngines returns defaults without persisting when storage is empty', async () => {
   const { store, service } = createBrowser();
   const { loadEngines } = loadScripts(FILES, { browser: service });

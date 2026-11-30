@@ -80,7 +80,11 @@ function normalizeBuiltinActions(stored, base) {
       };
       if (def.template) {
         const storedTemplate = value.template;
-        const keepStored = typeof storedTemplate === 'string' && !RETIRED_TEMPLATES.has(storedTemplate);
+        // A cleared template must fall back to the default, not stay as an empty string:
+        // the options page shows the default for it, and validation would reject the empty
+        // value, so the two would disagree and every save would fail.
+        const keepStored =
+          typeof storedTemplate === 'string' && storedTemplate !== '' && !RETIRED_TEMPLATES.has(storedTemplate);
         entry.template = keepStored ? storedTemplate : String(fallback.template ?? def.template);
       }
       return [def.id, entry];
