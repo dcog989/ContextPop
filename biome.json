@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**", "scripts/**", "test/**"],
+    "includes": ["src/**", "scripts/**", "test/**", "globals.d.ts"],
     "ignoreUnknown": true
   },
   "formatter": {
@@ -71,6 +71,16 @@
         "rules": {
           "correctness": {
             "noUnusedVariables": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["globals.d.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
           }
         }
       }
