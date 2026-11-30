@@ -41,19 +41,20 @@ Remote icons are fetched, preferring high-resolution variants, and cached on-dev
 
 ### Development
 
-No install and no build. Dev tooling is the system `biome`, `lefthook`, and `cog` binaries:
+No install and no build. Dev tooling is `just`, `node`, `biome`, `typos`, `lefthook`, `cog`, `actionlint` and `zizmor`; `just doctor` lists any that are missing.
 
 ```sh
 lefthook install               # enable git hooks once per clone
 
-just check                     # biome, unit tests, web-ext lint
-just lint                      # biome only
+just check                     # lint, format check, conventions, tests, workflow lint
+just lint                      # typos and biome
 just format                    # apply biome fixes
 just test                      # unit tests for shared/pure logic
+just validate                  # web-ext manifest and API lint (downloads web-ext)
 just release                   # version + changelog; syncs the manifest version
 ```
 
-CI (`.github/workflows/ci.yml`) runs `just check` and `just package` on push and pull requests. Pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension and publishes a GitHub Release with the matching `CHANGELOG.md` section.
+CI (`.github/workflows/ci.yml`) runs `just check-release`, `just validate` and `just package` in one job and `just workflows` in another, on push and pull requests. Pushing a `v*` tag triggers `.github/workflows/release.yml`, which packages the extension and publishes a GitHub Release with the matching `CHANGELOG.md` section.
 
 ### Package
 
