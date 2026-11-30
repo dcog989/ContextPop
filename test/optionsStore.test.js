@@ -27,8 +27,12 @@ function createHarness() {
         },
         set(values) {
           writes.push(Object.keys(values));
-          return new Promise((resolve) =>
-            releases.push(() => {
+          return new Promise((resolve, reject) =>
+            releases.push((failure) => {
+              if (failure) {
+                reject(failure);
+                return;
+              }
               Object.assign(store, values);
               resolve();
             }),
@@ -60,4 +64,29 @@ test('a change made during an in-flight save is not dropped', async () => {
   assert.equal(writes.length, 2); // the second change produced its own write
   releases[1]();
   await secondSave;
+});
+
+test('a failed save keeps the change queued for a retry', async () => {
+  const { context, writes, releases } = createHarness();
+  const { markDirty, markLoaded, save, STORAGE_KEYS } = context;
+
+  markLoaded();
+  markDirty(STORAGE_KEYS.engines);
+  const failedSave = save();
+  releases[0]('quota exceeded');
+  await failedSave;
+  assert.equal(writes.length, 1);
+
+  const retry = save();
+  assert.equal(writes.length, 2); // the rejected write restored the dirty key
+  releases[1]();
+  await retry;
+});
+
+test('a change before the stored state loads is not written', async () => {
+  const { context, writes } = createHarness();
+
+  context.markDirty(context.STORAGE_KEYS.engines);
+  await context.save();
+  assert.equal(writes.length, 0);
 });

@@ -26,3 +26,15 @@ test('a 404 icon fetch is a definitive miss', async () => {
   const result = structuredClone(await fetchImage('https://example.com/favicon.ico'));
   assert.deepEqual(result, { dataUrl: null, definitive: true });
 });
+
+test('a throttled markup fetch is retryable, not a definitive miss', async () => {
+  const { fetchMarkup } = loadWithStatus(503);
+  const result = structuredClone(await fetchMarkup('https://example.com/'));
+  assert.deepEqual(result, { markup: null, baseUrl: 'https://example.com/', definitive: false });
+});
+
+test('a 404 markup fetch is a definitive miss', async () => {
+  const { fetchMarkup } = loadWithStatus(404);
+  const result = structuredClone(await fetchMarkup('https://example.com/'));
+  assert.deepEqual(result, { markup: null, baseUrl: 'https://example.com/', definitive: true });
+});
