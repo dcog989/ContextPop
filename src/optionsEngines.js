@@ -11,10 +11,9 @@ let engineIcons = {};
 
 /**
  * @param {Engine} engine
- * @param {number} index
  * @returns {{ fragment: DocumentFragment, setIcon: (source: string | null | undefined) => void }}
  */
-function createRow(engine, index) {
+function createRow(engine) {
   const fragment = /** @type {DocumentFragment} */ (elements.rowTemplate.content.cloneNode(true));
   const row = /** @type {HTMLElement} */ (fragment.querySelector('.engine-row'));
   row.dataset.rowId = engine.id;
@@ -55,12 +54,12 @@ function createRow(engine, index) {
   });
 
   /** @type {HTMLElement} */ (fragment.querySelector('.move-up')).addEventListener('click', () =>
-    moveEngine(index, -1),
+    moveEngine(engine.id, -1),
   );
   /** @type {HTMLElement} */ (fragment.querySelector('.move-down')).addEventListener('click', () =>
-    moveEngine(index, 1),
+    moveEngine(engine.id, 1),
   );
-  /** @type {HTMLElement} */ (fragment.querySelector('.delete')).addEventListener('click', () => deleteEngine(index));
+  /** @type {HTMLElement} */ (fragment.querySelector('.delete')).addEventListener('click', () => deleteEngine(engine.id));
 
   return { fragment, setIcon: icon.setSource };
 }
@@ -93,8 +92,8 @@ async function refreshEngineIcons() {
 function renderEngines() {
   elements.list.replaceChildren();
   iconSetters = new Map();
-  state.engines.forEach((engine, index) => {
-    const { fragment, setIcon } = createRow(engine, index);
+  state.engines.forEach((engine) => {
+    const { fragment, setIcon } = createRow(engine);
     elements.list.appendChild(fragment);
     iconSetters.set(engine.id, setIcon);
   });
@@ -102,12 +101,25 @@ function renderEngines() {
 }
 
 /**
- * @param {number} index
+ * Rows are addressed by engine id, not by position: while one row plays its exit animation
+ * the state and the list disagree for a moment.
+ * @param {string} engineId
+ * @returns {HTMLElement | undefined}
+ */
+function engineRow(engineId) {
+  return /** @type {HTMLElement | undefined} */ (
+    Array.from(elements.list.children).find((node) => /** @type {HTMLElement} */ (node).dataset.rowId === engineId)
+  );
+}
+
+/**
+ * @param {string} engineId
  * @param {number} offset
  */
-function moveEngine(index, offset) {
+function moveEngine(engineId, offset) {
+  const index = state.engines.findIndex((engine) => engine.id === engineId);
   const target = index + offset;
-  if (target < 0 || target >= state.engines.length) return;
+  if (index === -1 || target < 0 || target >= state.engines.length) return;
   const first = captureRowPositions(elements.list);
   const [engine] = state.engines.splice(index, 1);
   state.engines.splice(target, 0, engine);
@@ -117,33 +129,40 @@ function moveEngine(index, offset) {
 }
 
 /**
- * @param {number} index
+ * @param {string} engineId
  */
-function removeEngine(index) {
+function removeEngine(engineId) {
+  const index = state.engines.findIndex((engine) => engine.id === engineId);
+  if (index === -1) return;
   state.engines.splice(index, 1);
   renderEngines();
   markDirty(STORAGE_KEYS.engines);
 }
 
 /**
- * @param {number} index
+ * @param {string} engineId
  */
-function deleteEngine(index) {
-  const row = /** @type {HTMLElement | undefined} */ (elements.list.children[index]);
+function deleteEngine(engineId) {
+  const index = state.engines.findIndex((engine) => engine.id === engineId);
+  if (index === -1) return;
+  const row = engineRow(engineId);
   if (!row || globalThis.__contextPopTheme?.prefersReducedMotion()) {
-    removeEngine(index);
+    removeEngine(engineId);
     return;
   }
 
-  const engineId = row.dataset.rowId ?? '';
   const first = captureRowPositions(elements.list);
   const rowRemoveMs = globalThis.__contextPopTheme?.DURATIONS.rowRemoveMs ?? 0;
+
+  // Remove from state and schedule the save now; the row only plays the exit afterwards, so
+  // closing the page mid-animation no longer loses the deletion.
+  state.engines.splice(index, 1);
+  markDirty(STORAGE_KEYS.engines);
+  row.classList.add('row-removing');
   afterAnimation(row, rowRemoveMs, 'row-remove').then(() => {
-    const currentIndex = state.engines.findIndex((engine) => engine.id === engineId);
-    if (currentIndex !== -1) removeEngine(currentIndex);
+    renderEngines();
     playRowReorder(elements.list, first);
   });
-  row.classList.add('row-removing');
 }
 
 function addEngine() {
