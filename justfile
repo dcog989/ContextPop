@@ -27,8 +27,8 @@ changelog at:
 check: check-release workflows
 
 #----------------------------------------------------------------------
-# Lint, format check and tests.
-check-release: lint format-check conventions test
+# Lint, conventions and tests.
+check-release: lint conventions test
 
 #----------------------------------------------------------------------
 # Remove build output.
@@ -84,11 +84,6 @@ doctor:
 # Rewrite formatting.
 format:
     biome check --write .
-
-#----------------------------------------------------------------------
-# Fail if anything needs formatting.
-format-check:
-    biome format .
 
 #----------------------------------------------------------------------
 # Biome over a file list, as the pre-commit hook passes it.
