@@ -13,7 +13,11 @@ var MAX_QUERY_CHARS = 2048;
  */
 function normalizeTerms(terms) {
   const value = String(terms ?? '').trim();
-  return value.length > MAX_QUERY_CHARS ? value.slice(0, MAX_QUERY_CHARS) : value;
+  if (value.length <= MAX_QUERY_CHARS) return value;
+  const slice = value.slice(0, MAX_QUERY_CHARS);
+  // Cutting between the halves of a surrogate pair leaves a lone surrogate, which
+  // encodeURIComponent rejects: drop it instead of failing the whole search.
+  return /[\uD800-\uDBFF]$/.test(slice) ? slice.slice(0, -1) : slice;
 }
 
 /**
