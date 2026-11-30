@@ -7,6 +7,8 @@ pre-commit:
       glob: "*.{js,json,css,html}"
       run: just format-staged {staged_files}
       stage_fixed: true
+    typos:
+      run: just lint-typos-staged {staged_files}
 
 commit-msg:
   commands:
