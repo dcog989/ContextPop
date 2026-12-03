@@ -13,6 +13,8 @@
 # - Edit this header in `~/Projects/.scaffold/template/justfile.jinja` first, then the repos.
 # --- end just conventions -----------------------------------------------------------
 
+import? 'format.just'
+
 #----------------------------------------------------------------------
 # Verify the extension: lint, format check, tests and workflows.
 default: check
@@ -28,7 +30,7 @@ check: check-release workflows
 
 #----------------------------------------------------------------------
 # Lint, conventions and tests.
-check-release: lint conventions test
+check-release: lint format-check conventions test
 
 #----------------------------------------------------------------------
 # Remove build output.
@@ -70,7 +72,7 @@ doctor:
     #!/bin/sh
     set -u
     missing=0
-    for tool in git cog actionlint zizmor biome node typos; do
+    for tool in git cog actionlint zizmor biome node typos shfmt taplo yamlfmt; do
         if command -v "$tool" >/dev/null 2>&1; then
             printf 'ok      %s\n' "$tool"
         else
@@ -82,8 +84,12 @@ doctor:
 
 #----------------------------------------------------------------------
 # Rewrite formatting.
-format:
+format: format-config
     biome check --write .
+
+#----------------------------------------------------------------------
+# Fail if anything needs formatting.
+format-check: format-config-check
 
 #----------------------------------------------------------------------
 # Biome over a file list, as the pre-commit hook passes it.

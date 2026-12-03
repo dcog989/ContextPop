@@ -30,9 +30,16 @@ jobs:
           version: 2.6.9
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
-          tool: just@1.59.0,typos@1.52.2
+          tool: just@1.59.0,typos@1.52.2,shfmt@3.14.1,taplo@0.10.0
       # The justfile owns the command set; running it here keeps CI and `just check`
       # from drifting.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+      - name: Install yamlfmt
+        run: |
+          go install github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Check
         run: just check-release
       - name: Manifest lint
