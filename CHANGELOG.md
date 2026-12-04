@@ -3,6 +3,35 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.10.3 - 2026-12-04
+#### Bug Fixes
+- (**build**) make the version sync idempotent - (43a5836) - dcog989
+- (**privacy**) name the translate provider - (a8b4607) - dcog989
+- (**release**) drop the broken manual dispatch trigger - (e6f6c56) - dcog989
+- (**taplo**) match excludes in nested directories - (b45ccac) - dcog989
+#### Documentation
+- (**readme**) match the dev commands to the justfile - (80f12c0) - dcog989
+#### Tests
+- cover the untested save and retry guards - (4f7d890) - dcog989
+#### Build system
+- (**deps**) bump taiki-e/install-action - (b1098d2) - dependabot[bot]
+#### Continuous Integration
+- (**release**) check the tag against the manifest - (4e46713) - dcog989
+- (**release**) verify the tag matches the project version - (b7bc706) - dcog989
+- disable setup-go module cache - (b60cb6f) - dcog989
+- pin the tool versions used in workflows - (06d07d7) - dcog989
+#### Refactoring
+- (**build**) drop the duplicate format check - (2fd201e) - dcog989
+#### Miscellaneous Chores
+- (**assets**) remove the unreferenced screenshots - (d1573f3) - dcog989
+- (**biome**) check the ambient declarations - (dd40923) - dcog989
+- (**cog**) add the cog.toml header - (2b3d103) - dcog989
+- (**cog**) adopt the minimal cog.toml format - (791f300) - dcog989
+- sync formatter setup from scaffold - (ef36d70) - dcog989
+- sync .gitignore from scaffold - (83c438d) - dcog989
+
+- - -
+
 ## v0.10.2 - 2026-11-30
 #### Bug Fixes
 - (**actions**) fall back to the default when a template is cleared - (86282dc) - dcog989
